@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Línea del Tiempo - Historia de la Comunicación</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --earth: #1a1108;
+    --ochre: #c8890a;
+    --amber: #e8a020;
+    --sand: #d4b483;
+    --bone: #ede0c4;
+    --ash: #7a6a52;
+    --rust: #8b3a1a;
+    --cave: #0e0b06;
+    --stage1: #8b4513;
+    --stage2: #cd853f;
+    --stage3: #4682b4;
+    --stage4: #9370db;
+    --stage5: #20b2aa;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--cave);
+    background-image: 
+      radial-gradient(ellipse at 20% 20%, rgba(139,58,26,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 80%, rgba(200,137,10,0.06) 0%, transparent 60%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    font-family: 'Crimson Pro', serif;
+    color: var(--bone);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* HEADER */
+  header {
+    text-align: center;
+    padding: 70px 40px 50px;
+    position: relative;
+    border-bottom: 1px solid rgba(200,137,10,0.2);
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(ellipse at 50% 40%, rgba(200,137,10,0.1) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .header-label {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 300;
+    letter-spacing: 0.5em;
+    font-size: 0.75rem;
+    color: var(--ochre);
+    text-transform: uppercase;
+    margin-bottom: 18px;
+    opacity: 0;
+    animation: fadeInDown 1s ease forwards;
+    animation-delay: 0.2s;
+  }
+
+  header h1 {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(1.8rem, 5vw, 3.2rem);
+    font-weight: 400;
+    color: var(--amber);
+    line-height: 1.3;
+    text-shadow: 0 0 60px rgba(232,160,32,0.3);
+    margin-bottom: 10px;
+    opacity: 0;
+    animation: fadeInUp 1s ease forwards;
+    animation-delay: 0.4s;
+  }
+
+  header h2 {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(1rem, 2.5vw, 1.5rem);
+    font-weight: 400;
+    color: var(--sand);
+    letter-spacing: 0.15em;
+    opacity: 0;
+    animation: fadeInUp 1s ease forwards;
+    animation-delay: 0.6s;
+  }
+
+  .header-decoration {
+    margin-top: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    opacity: 0;
+    animation: fadeIn 1s ease forwards;
+    animation-delay: 0.8s;
+  }
+
+  .header-decoration span {
+    display: block;
+    width: 80px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--ochre));
+  }
+
+  .header-decoration span:last-child {
+    background: linear-gradient(to left, transparent, var(--ochre));
+  }
+
+  .header-decoration i {
+    font-size: 1.2rem;
+    color: var(--ochre);
+    font-style: normal;
+  }
+
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 0.5; } }
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* STAGE LEGEND */
+  .stage-legend {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 30px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    opacity: 0;
+    animation: fadeInUp 1s ease forwards;
+    animation-delay: 1s;
+  }
+
+  .stage-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    border: 1px solid rgba(255,255,255,0.1);
+    transition: all 0.3s ease;
+    cursor: default;
+  }
+
+  .stage-badge:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  }
+
+  .stage-badge.stage-1 { background: linear-gradient(135deg, rgba(139,69,19,0.3), rgba(139,69,19,0.1)); border-color: rgba(139,69,19,0.5); color: #d2691e; }
+  .stage-badge.stage-2 { background: linear-gradient(135deg, rgba(205,133,63,0.3), rgba(205,133,63,0.1)); border-color: rgba(205,133,63,0.5); color: #f4a460; }
+  .stage-badge.stage-3 { background: linear-gradient(135deg, rgba(70,130,180,0.3), rgba(70,130,180,0.1)); border-color: rgba(70,130,180,0.5); color: #87ceeb; }
+  .stage-badge.stage-4 { background: linear-gradient(135deg, rgba(147,112,219,0.3), rgba(147,112,219,0.1)); border-color: rgba(147,112,219,0.5); color: #dda0dd; }
+  .stage-badge.stage-5 { background: linear-gradient(135deg, rgba(32,178,170,0.3), rgba(32,178,170,0.1)); border-color: rgba(32,178,170,0.5); color: #48d1cc; }
+
+  /* MAIN CONTAINER */
+  main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 30px 80px;
+    position: relative;
+  }
+
+  /* VERTICAL LINE */
+  .timeline-line {
+    position: absolute;
+    left: 50%;
+    top: 40px;
+    bottom: 80px;
+    width: 4px;
+    transform: translateX(-50%);
+    background: linear-gradient(to bottom, 
+      var(--stage1) 0%, var(--stage1) 15%,
+      var(--stage2) 15%, var(--stage2) 30%,
+      var(--stage3) 30%, var(--stage3) 50%,
+      var(--stage4) 50%, var(--stage4) 75%,
+      var(--stage5) 75%, var(--stage5) 100%
+    );
+    opacity: 0.8;
+    border-radius: 2px;
+    box-shadow: 0 0 20px rgba(232,160,32,0.3);
+  }
+
+  .timeline-line::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 0;
+    background: linear-gradient(to bottom,
+      rgba(255,255,255,0.8) 0%,
+      rgba(255,255,255,0.4) 50%,
+      transparent 100%
+    );
+    border-radius: 2px;
+    animation: lineGrow 3s ease-out forwards;
+    box-shadow: 0 0 30px rgba(255,255,255,0.5);
+  }
+
+  .timeline-line::after {
+    content: '';
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 20px;
+    height: 20px;
+    background: radial-gradient(circle, rgba(255,255,255,0.9) 0%, rgba(232,160,32,0.6) 40%, transparent 70%);
+    border-radius: 50%;
+    animation: lightTravel 4s ease-in-out infinite;
+    filter: blur(2px);
+  }
+
+  @keyframes lineGrow {
+    0% { height: 0; }
+    100% { height: 100%; }
+  }
+
+  @keyframes lightTravel {
+    0% { top: 0; opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { top: 100%; opacity: 0; }
+  }
+
+  /* STAGE HEADER */
+  .stage-header {
+    text-align: center;
+    margin: 50px 0 40px;
+    padding: 20px;
+    border-radius: 8px;
+    position: relative;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.6s ease;
+  }
+
+  .stage-header.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .stage-header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 8px;
+    padding: 2px;
+    background: linear-gradient(135deg, var(--stage-color), transparent);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0.5;
+  }
+
+  .stage-header.stage-1 { --stage-color: var(--stage1); background: linear-gradient(135deg, rgba(139,69,19,0.15), rgba(139,69,19,0.05)); }
+  .stage-header.stage-2 { --stage-color: var(--stage2); background: linear-gradient(135deg, rgba(205,133,63,0.15), rgba(205,133,63,0.05)); }
+  .stage-header.stage-3 { --stage-color: var(--stage3); background: linear-gradient(135deg, rgba(70,130,180,0.15), rgba(70,130,180,0.05)); }
+  .stage-header.stage-4 { --stage-color: var(--stage4); background: linear-gradient(135deg, rgba(147,112,219,0.15), rgba(147,112,219,0.05)); }
+  .stage-header.stage-5 { --stage-color: var(--stage5); background: linear-gradient(135deg, rgba(32,178,170,0.15), rgba(32,178,170,0.05)); }
+
+  .stage-icon {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    display: inline-block;
+    animation: bounce 2s ease infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .stage-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1.3rem;
+    color: var(--amber);
+    margin-bottom: 5px;
+  }
+
+  .stage-subtitle {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.85rem;
+    color: var(--sand);
+    letter-spacing: 0.1em;
+  }
+
+  /* ENTRIES */
+  .entry {
+    display: flex;
+    gap: 0;
+    margin-bottom: 50px;
+    position: relative;
+    opacity: 0;
+    transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .entry:nth-child(odd) { flex-direction: row; transform: translateX(-80px); }
+  .entry:nth-child(even) { flex-direction: row-reverse; transform: translateX(80px); }
+
+  .entry.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  /* CENTER DOT */
+  .entry::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 25px;
+    transform: translateX(-50%) scale(0);
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 3px solid var(--cave);
+    z-index: 2;
+    transition: transform 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+
+  .entry.visible::before {
+    transform: translateX(-50%) scale(1);
+    animation: pulseGlow 2s ease-in-out infinite;
+  }
+
+  @keyframes pulseGlow {
+    0%, 100% { box-shadow: 0 0 20px currentColor; }
+    50% { box-shadow: 0 0 40px currentColor, 0 0 60px currentColor; }
+  }
+
+  .entry.stage-1::before { background: var(--stage1); color: var(--stage1); }
+  .entry.stage-2::before { background: var(--stage2); color: var(--stage2); }
+  .entry.stage-3::before { background: var(--stage3); color: var(--stage3); }
+  .entry.stage-4::before { background: var(--stage4); color: var(--stage4); }
+  .entry.stage-5::before { background: var(--stage5); color: var(--stage5); }
+
+  /* CARD */
+  .card {
+    width: calc(50% - 44px);
+    background: linear-gradient(135deg, rgba(26,17,8,0.95) 0%, rgba(18,12,4,0.98) 100%);
+    border: 1px solid rgba(200,137,10,0.2);
+    border-radius: 6px;
+    padding: 24px 28px;
+    position: relative;
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    transform: translateY(20px);
+    opacity: 0;
+    overflow: hidden;
+  }
+
+  .entry.visible .card {
+    transform: translateY(0);
+    opacity: 1;
+    transition-delay: 0.2s;
+  }
+
+  .card:hover {
+    border-color: rgba(200,137,10,0.6);
+    box-shadow: 0 15px 50px rgba(200,137,10,0.2), 0 0 30px rgba(232,160,32,0.1);
+    transform: translateY(-5px) scale(1.02);
+  }
+
+  .entry:nth-child(odd) .card { margin-right: 44px; }
+  .entry:nth-child(even) .card { margin-left: 44px; }
+
+  /* Arrow connector */
+  .entry:nth-child(odd) .card::after {
+    content: '';
+    position: absolute;
+    right: -10px;
+    top: 25px;
+    border: 10px solid transparent;
+    border-left-color: rgba(200,137,10,0.25);
+    transition: all 0.3s ease;
+  }
+
+  .entry:nth-child(even) .card::after {
+    content: '';
+    position: absolute;
+    left: -10px;
+    top: 25px;
+    border: 10px solid transparent;
+    border-right-color: rgba(200,137,10,0.25);
+    transition: all 0.3s ease;
+  }
+
+  .entry:nth-child(odd) .card:hover::after { border-left-color: rgba(200,137,10,0.5); }
+  .entry:nth-child(even) .card:hover::after { border-right-color: rgba(200,137,10,0.5); }
+
+  /* CARD IMAGE */
+  .card-image {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 4px;
+    margin-bottom: 15px;
+    border: 1px solid rgba(200,137,10,0.2);
+    opacity: 0.9;
+    transition: all 0.3s ease;
+  }
+
+  .card:hover .card-image {
+    opacity: 1;
+    transform: scale(1.02);
+  }
+
+  /* DATE BADGE */
+  .date-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    color: var(--cave);
+    background: linear-gradient(135deg, var(--amber), var(--ochre));
+    padding: 6px 14px;
+    border-radius: 4px;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: all 0.4s ease;
+  }
+
+  .entry.visible .date-badge {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.3s;
+  }
+
+  .date-badge .icon { font-size: 1rem; }
+
+  /* EVENT TITLE */
+  .event-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1.1rem;
+    font-weight: 400;
+    color: var(--amber);
+    line-height: 1.4;
+    margin-bottom: 12px;
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: all 0.5s ease;
+  }
+
+  .entry.visible .event-title {
+    opacity: 1;
+    transform: translateX(0);
+    transition-delay: 0.4s;
+  }
+
+  /* EVENT DESCRIPTION */
+  .event-description {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--sand);
+    font-weight: 300;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.5s ease;
+  }
+
+  .entry.visible .event-description {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.5s;
+  }
+
+  .event-description strong { color: var(--bone); font-weight: 400; }
+
+  .event-example {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 4px 12px;
+    background: rgba(200,137,10,0.1);
+    border-left: 3px solid var(--ochre);
+    border-radius: 0 4px 4px 0;
+    font-size: 0.85rem;
+    color: var(--ochre);
+    font-style: italic;
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: all 0.5s ease;
+  }
+
+  .entry.visible .event-example {
+    opacity: 1;
+    transform: translateX(0);
+    transition-delay: 0.6s;
+  }
+
+  /* ===== SECCIÓN DE RESPUESTAS ===== */
+  .answers-section {
+    max-width: 1100px;
+    margin: 60px auto 40px;
+    padding: 0 30px;
+  }
+
+  .answers-header {
+    text-align: center;
+    margin-bottom: 40px;
+    padding: 30px;
+    background: linear-gradient(135deg, rgba(26,17,8,0.9), rgba(18,12,4,0.95));
+    border: 1px solid rgba(200,137,10,0.3);
+    border-radius: 8px;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.6s ease;
+  }
+
+  .answers-header.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .answers-header h2 {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1.5rem;
+    color: var(--amber);
+    margin-bottom: 10px;
+  }
+
+  .answers-header p {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.9rem;
+    color: var(--sand);
+    letter-spacing: 0.1em;
+  }
+
+  .answer-box {
+    background: linear-gradient(135deg, rgba(26,17,8,0.95), rgba(18,12,4,0.98));
+    border: 1px solid rgba(200,137,10,0.25);
+    border-radius: 8px;
+    padding: 30px;
+    margin-bottom: 30px;
+    position: relative;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.7s ease;
+  }
+
+  .answer-box.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .answer-box::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(to bottom, var(--amber), var(--ochre));
+    border-radius: 8px 0 0 8px;
+  }
+
+  .answer-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, var(--amber), var(--ochre));
+    color: var(--cave);
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+    border-radius: 50%;
+    margin-bottom: 15px;
+  }
+
+  .answer-question {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1.1rem;
+    color: var(--amber);
+    margin-bottom: 20px;
+    padding-left: 15px;
+    border-left: 3px solid rgba(200,137,10,0.4);
+    line-height: 1.5;
+  }
+
+  .answer-content {
+    font-size: 0.95rem;
+    line-height: 1.9;
+    color: var(--sand);
+  }
+
+  .answer-content p {
+    margin-bottom: 15px;
+  }
+
+  .answer-content strong {
+    color: var(--bone);
+    font-weight: 400;
+  }
+
+  .answer-list {
+    list-style: none;
+    padding: 0;
+    margin: 15px 0;
+  }
+
+  .answer-list li {
+    position: relative;
+    padding-left: 25px;
+    margin-bottom: 10px;
+    color: var(--sand);
+  }
+
+  .answer-list li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--ochre);
+    font-weight: bold;
+  }
+
+  .answer-conclusion {
+    margin-top: 20px;
+    padding: 15px 20px;
+    background: rgba(200,137,10,0.1);
+    border-left: 3px solid var(--ochre);
+    border-radius: 0 6px 6px 0;
+    font-style: italic;
+    color: var(--bone);
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 40px 20px 50px;
+    border-top: 1px solid rgba(200,137,10,0.15);
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease;
+  }
+
+  footer.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .footer-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1.2rem;
+    color: var(--amber);
+    margin-bottom: 15px;
+  }
+
+  .team-names {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.9rem;
+    color: var(--ochre);
+    letter-spacing: 0.08em;
+    margin-bottom: 20px;
+  }
+
+  .footer-info {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.75rem;
+    color: var(--ash);
+    letter-spacing: 0.1em;
+    opacity: 0.7;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .timeline-line { left: 20px; }
+    .timeline-line::after { left: 20px; transform: none; }
+    .stage-legend { gap: 10px; }
+    .stage-badge { font-size: 0.7rem; padding: 6px 12px; }
+    .entry, .entry:nth-child(even) { flex-direction: column; }
+    .entry:nth-child(odd), .entry:nth-child(even) { transform: translateX(-40px); }
+    .entry.visible:nth-child(odd), .entry.visible:nth-child(even) { transform: translateX(0); }
+    .card { width: 100%; margin-left: 44px !important; margin-right: 0 !important; }
+    .card-image { height: 140px; }
+    .entry::before { left: 20px; transform: translateX(-50%) scale(0) !important; }
+    .entry.visible::before { transform: translateX(-50%) scale(1) !important; }
+    .entry:nth-child(odd) .card::after, .entry:nth-child(even) .card::after {
+      left: -10px; right: auto;
+      border-right-color: rgba(200,137,10,0.25);
+      border-left-color: transparent;
+    }
+    .stage-header { margin: 30px 0 25px; }
+    .answer-box { padding: 20px; }
+  }
+
+  /* Scroll indicator */
+  .scroll-indicator {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, var(--amber), var(--ochre));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.3s ease;
+    z-index: 1000;
+    box-shadow: 0 5px 20px rgba(232,160,32,0.4);
+  }
+
+  .scroll-indicator.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .scroll-indicator:hover {
+    transform: translateY(-5px) scale(1.1);
+    box-shadow: 0 10px 30px rgba(232,160,32,0.6);
+  }
+
+  .scroll-indicator svg {
+    width: 24px;
+    height: 24px;
+    fill: var(--cave);
+    animation: bounceArrow 1.5s ease infinite;
+  }
+
+  @keyframes bounceArrow {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(5px); }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <p class="header-label">🕰 Línea del Tiempo</p>
+  <h1>Historia de la Comunicación</h1>
+  <h2>De la cueva al chip</h2>
+  <div class="header-decoration">
+    <span></span>
+    <i>◆</i>
+    <span></span>
+  </div>
+</header>
+
+<!-- STAGE LEGEND -->
+<div class="stage-legend">
+  <div class="stage-badge stage-1">🪨 Comunicación Primitiva</div>
+  <div class="stage-badge stage-2">📜 Escritura</div>
+  <div class="stage-badge stage-3">🖨 Imprenta</div>
+  <div class="stage-badge stage-4">📺 Medios Masivos</div>
+  <div class="stage-badge stage-5">🌐 Era Digital</div>
+</div>
+
+<main>
+  <div class="timeline-line"></div>
+
+  <!-- ========== ETAPA 1: COMUNICACIÓN PRIMITIVA ========== -->
+  <div class="stage-header stage-1">
+    <div class="stage-icon">🪨</div>
+    <h3 class="stage-title">Comunicación Primitiva</h3>
+    <p class="stage-subtitle">Orígenes del lenguaje y primeras formas de expresión</p>
+  </div>
+
+  <!-- ENTRY 1 -->
+  <div class="entry stage-1">
+    <div class="card">
+      <img class="card-image" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Homo_habilis-2.JPG/640px-Homo_habilis-2.JPG" alt="Origen del lenguaje oral" onerror="this.style.display='none'">
+      <span class="date-badge"><span class="icon">🔥</span> 100.000 – 50.000 a.C.</span>
+      <h3 class="event-title">Origen del Lenguaje Oral</h3>
+      <p class="event-description">
+        Los primeros <strong>humanos desarrollan el habla</strong> como herramienta fundamental para organizarse en grupos, coordinar actividades de caza y defensa, y transmitir conocimientos de generación en generación.
+      </p>
+      <span class="event-example">Primera forma de comunicación simbólica compleja</span>
+    </div>
+  </div>
+
+  <!-- ENTRY 2 -->
+  <div class="entry stage-1">
+    <div class="card">
+      <img class="card-image" src="https://upload.wikimedia.org/wikipedia/commons/8/8b/9_Bisonte_Magdaleniense_pol%C3%ADcromo.jpg" alt="Pinturas rupestres Altamira" onerror="this.src='https://i0.wp.com/theessentialschoolofpainting.com/wp-content/uploads/2016/07/Altamira-Bison-By-Rameessos.jpg?ssl=1'">
+      <span class="date-badge"><span class="icon">🎨</span> 40.000 a.C.</span>
+      <h3 class="event-title">Pinturas Rupestres</h3>
+      <p class="event-description">
+        Surgimiento del <strong>primer sistema visual simbólico</strong> de la humanidad. Las cuevas de Altamira (España) y Lascaux (Francia) albergan representaciones de animales, escenas de caza y símbolos místicos.
+      </p>
+      <span class="event-example">Ejemplo: Cueva de Altamira - Bisontes policromos</span>
+    </div>
+  </div>
+
+  <!-- ========== ETAPA 2: ESCRITURA ========== -->
+  <div class="stage-header stage-2">
+    <div class="stage-icon">📜</div>
+    <h3 class="stage-title">La Escritura</h3>
+    <p class="stage-subtitle">La información comienza a conservarse en el tiempo</p>
+  </div>
+
+  <!-- ENTRY 3 -->
+  <div class="entry stage-2">
+    <div class="card">
+      <img class="card-image" src="https://smarthistory.org/wp-content/uploads/2022/06/121754001.jpg" alt="Tablilla cuneiforme" onerror="this.src='https://smarthistory.org/wp-content/uploads/2017/02/397b468ada437e02222c843e7c068dcb9c3545b0.jpg'">
+      <span class="date-badge"><span class="icon">✍</span> 3.500 a.C.</span>
+      <h3 class="event-title">Invención de la Escritura</h3>
+      <p class="event-description">
+        En <strong>Mesopotamia</strong> nace la escritura cuneiforme, permitiendo registrar transacciones comerciales, leyes y conocimientos. La información ya puede <strong>conservarse y transmitirse</strong> a través del tiempo y el espacio.
+      </p>
+      <span class="event-example">Escritura cuneiforme sobre tablillas de arcilla</span>
+    </div>
+  </div>
+
+  <!-- ENTRY 4 -->
+  <div class="entry stage-2">
+    <div class="card">
+      <img class="card-image" src="https://www.biblicalarchaeology.org/wp-content/uploads/2017/09/nora-stone.jpg" alt="Alfabeto fenicio" onerror="this.src='https://www.omniglot.com/images/writing/phoenician1.gif'">
+      <span class="date-badge"><span class="icon">🔤</span> 1.200 a.C.</span>
+      <h3 class="event-title">Alfabeto Fenicio</h3>
+      <p class="event-description">
+        Los fenicios desarrollan un <strong>sistema de escritura alfabético</strong> con solo 22 signos consonánticos, mucho más eficiente que los sistemas pictográficos anteriores. Se convierte en la <strong>base de los alfabetos modernos</strong> (griego, latino, árabe).
+      </p>
+      <span class="event-example">Primer sistema de escritura accesible al comerciante común</span>
+    </div>
+  </div>
+
+  <!-- ENTRY 5 -->
+  <div class="entry stage-2">
+    <div class="card">
+      <img class="card-image" src="https://www.worldhistory.org/uploads/images/1259.jpg" alt="Busto de Aristóteles" onerror="this.style.display='none'">
+      <span class="date-badge"><span class="icon">🏛</span> 384 – 322 a.C.</span>
+      <h3 class="event-title">Aristóteles y la Retórica</h3>
+      <p class="event-description">
+        El filósofo griego establece el <strong>primer modelo de comunicación</strong> sistemático: <em>orador – mensaje – audiencia</em>. Su obra "Retórica" fundamenta el estudio de la persuasión y la comunicación efectiva.
+      </p>
+      <span class="event-example">Padre de la comunicación como disciplina</span>
+    </div>
+  </div>
+
+  <!-- ========== ETAPA 3: IMPRENTA ========== -->
+  <div class="stage-header stage-3">
+    <div class="stage-icon">🖨</div>
+    <h3 class="stage-title">La Imprenta</h3>
+    <p class="stage-subtitle">La difusión masiva del conocimiento</p>
+  </div>
+
+  <!-- ENTRY 6 -->
+  <div class="entry stage-3">
+    <div class="card">
+      <img class="card-image" src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Printing_press_by_William_Dickes.jpg/640px-Printing_press_by_William_Dickes.jpg" alt="Imprenta de Gutenberg" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Gutenberg_Press_Reconstruction.jpg/640px-Gutenberg_Press_Reconstruction.jpg'">
+      <span class="date-badge"><span class="icon">🖨</span> 1450</span>
+      <h3 class="event-title">Imprenta de Tipos Móviles</h3>
+      <p class="event-description">
+        <strong>Johannes Gutenberg</strong> inventa la imprenta con tipos móviles de metal en Mainz, Alemania. Por primera vez, los libros pueden producirse <strong>rápidamente y en masa</strong>, democratizando el acceso al conocimiento.
+      </p>
+      <span class="event-example">La Biblia de Gutenberg (1455) - Primer libro impreso</span>
+    </div>
+  </div>
+
+  <!-- ENTRY 7 -->
+  <div class="entry stage-3">
+    <div class="card">
+      <img class="card-image" src="https://historyofinformation.com/images/Screen_Shot_2020-09-23_at_9.27.50_AM_big.png" alt="Primer periódico impreso" onerror="this.src='https://zeynepselcukva312.wordpress.com/wp-content/uploads/2010/10/relation.jpg'">
+      <span class="date-badge"><span class="icon">📰</span> 1605</span>
+      <h3 class="event-title">Primer Periódico Impreso</h3>
+      <p class="event-description">
+        En <strong>Alemania</strong> aparece el primer periódico regular, marcando el <strong>inicio de la prensa escrita</strong> como medio de información masiva. La noticia comienza a circular periódicamente entre la población.
+      </p>
+      <span class="event-example">Relación (1605) - Considerado el primer diario</span>
+    </div>
+  </div>
+
+  <!-- ========== ETAPA 4: MEDIOS MASIVOS ========== -->
+  <div class="stage-header stage-4">
+    <div class="stage-icon">📺</div>
+    <h3 class="stage-title">Medios Masivos</h3>
+    <p class="stage-subtitle">La comunicación instantánea y global</p>
+  </div>
+
+  <!-- ENTRY 8 -->
+  <div class="entry stage-4">
+    <div class="card">
+      <img class="card-image" src="https://nationalmaglab.org/media/l0snj2cb/morse_receiver_2.png" alt="Telégrafo de Morse" onerror="this.src='https://th-thumbnailer.cdn-si-edu.com/JFIl7Dzu57OiLGo_sS-PdGAQIkM=/fit-in/1600x0/https://tf-cmsv2-smithsonianmag-media.s3.amazonaws.com/filer/20131011082040telegraph-470.jpg'">
+      <span class="date-badge"><span class="icon">⚡</span> 1837</span>
+      <h3 class="event-title">Telégrafo Eléctrico</h3>
+      <p class="event-description">
+        <strong>Samuel Morse</strong> crea el telégrafo eléctrico y su famoso código. Por primera vez, la humanidad puede comunicarse <strong>instantáneamente a larga distancia</strong>, revolucionando el comercio, la política y la guerra.
+      </p>
+      <span class="event-example">Código Morse: puntos y rayas para transmitir mensajes</span>
+    </div>
+  </div>
+
+  <!-- ENTRY 9 -->
+  <div class="entry stage-4">
+    <div class="card">
+      <img class="card-image" src="https://www.amacad.org/sites/default/files/styles/archives_article_1x/public/media/images/Experimental_Telephone.jpg.webp" alt="Teléfono de Bell" onerror="this.style.display='none'">
+      <span class="date-badge"><span class="icon">☎</span> 1876</span>
+      <h3 class="event-title">Teléfono</h3>
+      <p class="event-description">
+        <strong>Alexander Graham Bell</strong> patenta el teléfono, permitiendo la <strong>transmisión de voz en tiempo real</strong> a través de cables. La comunicación se vuelve personal e inmediata, eliminando barreras geográficas.
+      </p>
+      <span class="event-example">"Mr. Watson, come here, I want to see you" - Primera llamada</span>
+    </div>
+  </div>
+
+  <!-- ENTRY 10 -->
+  <div class="entry stage-4">
+    <div class="card">
+      <img class="card-image" src="https://historyofinformation.com/images/Screen_Shot_2020-09-24_at_5.19.51_PM_big.png" alt="Radio de Marconi" onerror="this.style.display='none'">
+      <span class="date-badge"><span class="icon">📻</span> 1895</span>
+      <h3 class="event-title">Radio</h3>
+      <p class="event-description">
+        <strong>Guglielmo Marconi</strong> desarrolla la radio, logrando comunicación <strong>inalámbrica masiva</strong> por primera vez. La información puede llegar a millones simultáneamente, sin necesidad de cables.
+      </p>
+      <span class="event-example">Primera transmisión transatlántica (1901)</span>
+    </div>
+  </div>
+
+  <!-- ENTRY 11 -->
+  <div class="entry stage-4">
+    <div class="card">
+      <img class="card-image" src="https://motionpicture.edu/socialcinema/wp-content/uploads/2023/06/lumiere-ft.png" alt="Cinematógrafo Lumière" onerror="this.style.display='none'">
+      <span class="date-badge"><span class="icon">🎬</span> 1895</span>
+      <h3 class="event-title">Cine</h3>
+      <p class="event-description">
+        Los <strong>Hermanos Lumière</strong> presentan el cinematógrafo en París. Nace una nueva forma de <strong>comunicación visual en movimiento</strong> que combina imagen, narrativa y emoción para contar historias.
+      </p>
+      <span class="event-example">"La salida de los obreros de la fábrica Lumière"</span>
+    </div>
+  </div>
+
+  <!-- ENTRY 12 -->
+  <div class="entry stage-4">
+    <div class="card">
+      <img class="card-image" src="https://www.earlytelevision.org/images/philco_tv123-hd.jpg" alt="Televisión antigua" onerror="this.src='https://televisiontime.wordpress.com/wp-content/uploads/2011/04/image-disector.jpg'">
+      <span class="date-badge"><span class="icon">📺</span> 1927</span>
+      <h3 class="event-title">Televisión Electrónica</h3>
+      <p class="event-description">
+        <strong>Philo Farnsworth</strong> desarrolla la televisión electrónica, llevando <strong>imagen y sonido a nivel global</strong> directamente a los hogares. La comunicación se vuelve audiovisual y doméstica.
+      </p>
+      <span class="event-example">Primera transmisión pública: 1928</span>
+    </div>
+  </div>
+
+  <!-- ========== ETAPA 5: ERA DIGITAL ========== -->
+  <div class="stage-header stage-5">
+    <div class="stage-icon">🌐</div>
+    <h3 class="stage-title">Era Digital</h3>
+    <p class="stage-subtitle">La revolución de la información y la conectividad</p>
+  </div>
+
+  <!-- ENTRY 13 -->
+  <div class="entry stage-5">
+    <div class="card">
+      <img class="card-image" src="https://upload.wikimedia.org/wikipedia/commons/b/bf/Arpanet_logical_map%2C_march_1977.png" alt="Mapa de ARPANET" onerror="this.style.display='none'">
+      <span class="date-badge"><span class="icon">🌐</span> 1969</span>
+      <h3 class="event-title">ARPANET - Origen de Internet</h3>
+      <p class="event-description">
+        El Departamento de Defensa de EE.UU. crea <strong>ARPANET</strong>, la primera red de computadoras interconectadas. El primer mensaje enviado fue "LO" (intentando escribir LOGIN). Nace la infraestructura de la red global.
+      </p>
+      <span class="event-example">Primera conexión: UCLA a Stanford</span>
+    </div>
+  </div>
+
+  <!-- ENTRY 14 -->
+  <div class="entry stage-5">
+    <div class="card">
+      <img class="card-image" src="https://cds.cern.ch/images/CERN-GE-9407011-31/file?size=large" alt="Tim Berners-Lee en CERN" onerror="this.style.display='none'">
+      <span class="date-badge"><span class="icon">🌍</span> 1991</span>
+      <h3 class="event-title">World Wide Web</h3>
+      <p class="event-description">
+        <strong>Tim Berners-Lee</strong> crea la WWW en el CERN, haciendo que <strong>Internet sea accesible al público general</strong>. La información se organiza en páginas web interconectadas mediante hipervínculos.
+      </p>
+      <span class="event-example">Primer sitio web: info.cern.ch</span>
+    </div>
+  </div>
+
+  <!-- ENTRY 15 -->
+  <div class="entry stage-5">
+    <div class="card">
+      <img class="card-image" src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/DynaTAC8000X.jpg/250px-DynaTAC8000X.jpg" alt="Motorola DynaTAC" onerror="this.src='https://cdn.mos.cms.futurecdn.net/v2/t:0,l:500,cw:3000,ch:2250,q:80,w:2560/iECSZmRz2odLtsY4Vu9npA.jpg'">
+      <span class="date-badge"><span class="icon">📱</span> 1973</span>
+      <h3 class="event-title">Primera Llamada desde un Celular</h3>
+      <p class="event-description">
+        <strong>Martin Cooper</strong>, ingeniero de Motorola, realiza la primera llamada desde un teléfono móvil portátil. La comunicación se libera de cables y se vuelve completamente móvil.
+      </p>
+      <span class="event-example">Motorola DynaTAC 8000X - "Ladrillo" de 1 kg</span>
+    </div>
+  </div>
+
+  <!-- ENTRY 16 -->
+  <div class="entry stage-5">
+    <div class="card">
+      <img class="card-image" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Facebook_Logo_%282019%29.png/600px-Facebook_Logo_%282019%29.png" alt="Redes sociales" onerror="this.style.display='none'">
+      <span class="date-badge"><span class="icon">📲</span> 2004 – 2010</span>
+      <h3 class="event-title">Redes Sociales</h3>
+      <p class="event-description">
+        Surgen plataformas que revolucionan la comunicación interpersonal: <strong>Facebook (2004)</strong> conecta amigos, <strong>YouTube (2005)</strong> democratiza el video, <strong>Instagram (2010)</strong> visualiza la vida cotidiana.
+      </p>
+      <span class="event-example">Comunicación global, inmediata y bidireccional</span>
+    </div>
+  </div>
+
+  <!-- ENTRY 17 -->
+  <div class="entry stage-5">
+    <div class="card">
+      <img class="card-image" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/ChatGPT_logo.svg/1200px-ChatGPT_logo.svg.png" alt="Inteligencia Artificial" onerror="this.style.display='none'">
+      <span class="date-badge"><span class="icon">🤖</span> 2020 – Actualidad</span>
+      <h3 class="event-title">Inteligencia Artificial y Comunicación Digital</h3>
+      <p class="event-description">
+        La <strong>IA transforma la comunicación</strong>: chatbots conversacionales, algoritmos de recomendación, traducción automática, generación de contenido y <strong>comunicación hombre-máquina</strong> cada vez más natural.
+      </p>
+      <span class="event-example">ChatGPT, asistentes virtuales, realidad aumentada</span>
+    </div>
+  </div>
+
+</main>
+
+<!-- ===== SECCIÓN DE RESPUESTAS ===== -->
+<section class="answers-section">
+  <div class="answers-header">
+    <h2>📚 Respuestas a las Preguntas del Profesor</h2>
+    <p>Análisis y reflexiones sobre la historia de la comunicación</p>
+  </div>
+
+  <!-- PREGUNTA 1 -->
+  <div class="answer-box">
+    <div class="answer-number">1</div>
+    <h3 class="answer-question">¿Por qué Johannes Gutenberg es tan importante para la historia de la comunicación?</h3>
+    <div class="answer-content">
+      <p>
+        <strong>Gutenberg es clave porque cambió por completo la forma en que las personas compartían información.</strong> Antes de su invento, los libros se copiaban a mano, lo que los hacía escasos, caros y lentos de producir.
+      </p>
+      <p>Con la creación de la imprenta de tipos móviles, todo cambió:</p>
+      <ul class="answer-list">
+        <li>Se pudieron hacer muchas copias de un mismo texto en menos tiempo</li>
+        <li>La información empezó a llegar a más personas</li>
+        <li>Se facilitó la educación y la difusión de ideas</li>
+      </ul>
+      <div class="answer-conclusion">
+        En pocas palabras, Gutenberg hizo que la comunicación dejara de ser exclusiva de unos pocos y se volviera más accesible para la sociedad. Gracias a eso, el conocimiento comenzó a expandirse mucho más rápido.
+      </div>
+    </div>
+  </div>
+
+  <!-- PREGUNTA 2 -->
+  <div class="answer-box">
+    <div class="answer-number">2</div>
+    <h3 class="answer-question">¿A partir de cuándo la comunicación es una ciencia? ¿Y por qué?</h3>
+    <div class="answer-content">
+      <p>
+        <strong>La comunicación empieza a considerarse una ciencia sobre todo en el siglo XX,</strong> cuando se comienza a estudiar de forma organizada, con teorías, métodos y enfoques claros.
+      </p>
+      <p>Aquí es donde entran ideas como las que viste en clase:</p>
+      <ul class="answer-list">
+        <li><strong>Desde el enfoque de Karl Popper:</strong> una ciencia no busca verdades absolutas, sino que plantea teorías que pueden ponerse a prueba y refutarse.</li>
+        <li><strong>Desde Thomas Kuhn:</strong> algo es ciencia cuando una comunidad de investigadores lo estudia bajo ciertos "paradigmas" (formas de ver y entender la realidad).</li>
+      </ul>
+      <p>Entonces, <strong>la comunicación es considerada ciencia porque:</strong></p>
+      <ul class="answer-list">
+        <li>Tiene teorías propias</li>
+        <li>Usa métodos para investigar (observación, análisis, interpretación)</li>
+        <li>Tiene distintos enfoques o paradigmas (positivista, crítico, interpretativo)</li>
+        <li>Existe una comunidad académica que la estudia</li>
+      </ul>
+      <div class="answer-conclusion">
+        Dicho de forma simple: la comunicación se vuelve ciencia cuando deja de ser solo algo que usamos todos los días y pasa a ser algo que se estudia de manera seria, estructurada y con intención de entender cómo funciona en la sociedad.
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<footer>
+  <h3 class="footer-title">🎯 Historia de la Comunicación Humana</h3>
+  <div class="team-names">
+    Esteban Moreno · Nicholls Pérez · Sofia Duque · Ryan Sebastián
+  </div>
+  <p class="footer-info">De la cueva al chip · 100,000 a.C. – 2025</p>
+</footer>
+
+<!-- Scroll to top button -->
+<div class="scroll-indicator" id="scrollTop" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+  <svg viewBox="0 0 24 24"><path d="M12 4l-8 8h6v8h4v-8h6z"/></svg>
+</div>
+
+<script>
+  // Intersection Observer para animaciones al hacer scroll
+  const observerOptions = {
+    root: null,
+    rootMargin: '0px',
+    threshold: 0.15
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, observerOptions);
+
+  // Observar todos los elementos que necesitan animación
+  document.querySelectorAll('.stage-header').forEach(el => observer.observe(el));
+  document.querySelectorAll('.entry').forEach(el => observer.observe(el));
+  document.querySelectorAll('.answers-header').forEach(el => observer.observe(el));
+  document.querySelectorAll('.answer-box').forEach(el => observer.observe(el));
+  document.querySelectorAll('footer').forEach(el => observer.observe(el));
+
+  // Scroll indicator
+  const scrollTopBtn = document.getElementById('scrollTop');
+  
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 500) {
+      scrollTopBtn.classList.add('visible');
+    } else {
+      scrollTopBtn.classList.remove('visible');
+    }
+  });
+
+  // Efecto parallax suave en la línea del tiempo
+  window.addEventListener('scroll', () => {
+    const scrolled = window.scrollY;
+    const timelineLine = document.querySelector('.timeline-line');
+    if (timelineLine) {
+      timelineLine.style.transform = `translateX(-50%) translateY(${scrolled * 0.02}px)`;
+    }
+  });
+</script>
+
+</body>
+</html>
